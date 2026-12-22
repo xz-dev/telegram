@@ -1,0 +1,11 @@
+{
+  "ci": "aacafff9061c1305e571eb4d621b69a7c2f377ce",
+  "patches": [
+    {
+      "name": "relay-sticker-keep-sticker",
+      "sha": "c8e26941f29e376a42a0cd59f7f47da9a12cfa3b"
+    }
+  ],
+  "schema": 1,
+  "upstream": "f146444f23545ea710c4313edae94b1ab95dad1b"
+}
