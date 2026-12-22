@@ -238,7 +238,7 @@ func viewLimitedFileCaps(base event.FileFeatureMap) event.FileFeatureMap {
 var telegramTimers = makeTimerList()
 
 func (tc *TelegramClient) GetCapabilities(ctx context.Context, portal *bridgev2.Portal) *event.RoomFeatures {
-	baseID := "fi.mau.telegram.capabilities.2026_11_18"
+	baseID := "fi.mau.telegram.capabilities.2026_11_18+relay_stickers"
 	if ffmpeg.Supported() {
 		baseID += "+ffmpeg"
 	}
@@ -377,6 +377,9 @@ func (tc *TelegramClient) GetCapabilities(ctx context.Context, portal *bridgev2.
 	}
 
 	feat.ID = baseID
+	// bridgev2 must preserve sticker events; the connector formats other
+	// relayed messages and sends sticker attribution separately.
+	feat.PerMessageProfileRelay = true
 	return feat
 }
 
