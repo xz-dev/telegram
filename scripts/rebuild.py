@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay exact downstream inputs in a new local clone; never fetch or push."""
+"""Replay exact downstream inputs in a new local clone; never contact a remote or push."""
 import argparse
 import json
 import os
@@ -76,6 +76,8 @@ def main():
     if git(source, "diff", "--quiet", "HEAD", check=False).returncode:
         parser.error("source has tracked modifications; commit or preserve them before replay")
     subprocess.run(["git", "clone", "--no-local", "--no-hardlinks", "--no-checkout", str(source), str(target)], check=True, stdout=sys.stderr)
+    # A clone copies only local branches and tags; in CI the inputs exist only as remote-tracking refs.
+    git(target, "-c", "protocol.version=2", "fetch", "--no-tags", str(source), args.upstream, args.ci, *patches.values())
     git(target, "checkout", "--detach", args.upstream)
     # The owner's no-GPG policy is local to this disposable replay repository.
     for key in ("user.name", "user.email"):

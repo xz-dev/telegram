@@ -27,7 +27,7 @@ resolved automatically per run, not maintained in a hand-edited pin table.
 `Upstream Sync` runs daily at **04:42 UTC** and can also be dispatched manually.
 It fetches the current upstream, ci and enabled patch tips once. The driver
 runs in a new standalone scratch clone outside the source and all linked
-worktrees. It does not fetch, push, remove existing paths or alter the source
+worktrees. It does not contact a remote, push, remove existing paths or alter the source
 index, refs or files. Tracked source edits are refused; unrelated untracked
 files are not inputs. The selected ci commit must contain the exact driver
 bytes being executed.

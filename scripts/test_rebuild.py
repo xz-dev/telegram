@@ -49,6 +49,17 @@ class ReplayTests(unittest.TestCase):
             args += ["--target", str(self.root / "candidate")]
         return subprocess.run([*args, *extra], env=self.env, capture_output=True, text=True)
 
+    def test_rebuild_accepts_inputs_known_only_as_remote_tracking_refs(self):
+        self.git("checkout", "--orphan", "generated")
+        self.commit("generated main")
+        for name, sha in (("upstream/main", self.upstream), ("origin/ci", self.ci),
+                          ("origin/patch/relay-sticker-keep-sticker", self.patch)):
+            self.git("update-ref", "refs/remotes/" + name, sha)
+        self.git("branch", "-D", "main", "ci", "patch/relay-sticker-keep-sticker")
+        result = self.run_driver()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "candidate/runtime.txt").read_text(), "relay fixed\n")
+
     def test_rebuild_has_exact_provenance_and_preserves_source(self):
         before = (self.git("show-ref"), self.git("status", "--porcelain"), (self.source / "runtime.txt").read_bytes())
         result = self.run_driver()
